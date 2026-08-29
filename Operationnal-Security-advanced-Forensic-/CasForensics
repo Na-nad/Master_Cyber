@@ -1,0 +1,208 @@
+TRY HACK ME FORENSIC REPORTS 
+
+# → Disk Analisys & Autopsy
+
+## 1. Room Overview
+
+The “Disk Analysis & Autopsy” room provides a hands-on introduction to **digital forensics** through the analysis of a Windows 10 disk image using Autopsy.
+
+The goal is to simulate a real-world investigation and understand how to analyze a system after a security incident.
+
+---
+
+## 2. Learning Objectives
+
+This room helps to:
+
+- Analyze a disk image (E01 format)
+- Use Autopsy to explore forensic artifacts
+- Identify system and user information
+- Reconstruct user activity
+- Detect signs of compromise
+
+---
+
+## 3. Analysis Performed
+
+The investigation involves examining various artifacts, such as:
+
+- user accounts and login activity
+- network information
+- files stored on the system
+- user activity (desktop and browser data)
+
+These elements help rebuild the system context and user behavior.
+
+---
+
+## 4. Key Findings
+
+The analysis highlights:
+
+- multiple user accounts on the system
+- evidence of user activity (files, browsing, personalization)
+- presence of password-related tools
+- traces of PowerShell usage
+- indicators of possible privilege escalation
+
+→ These findings suggest a **potential system compromise**.
+
+---
+
+## 5. Key Takeaways
+
+This room demonstrates that:
+
+- every action leaves traces on a system
+- user activity can be reconstructed from artifacts
+- attackers often use legitimate tools
+- forensic analysis relies on correlation and interpretation
+
+---
+
+## 6. Conclusion
+
+This room offers a practical introduction to digital forensics and highlights the importance of post-incident analysis to detect and understand security breaches.
+
+---
+
+# → Windows Forensics 1
+
+## 1. Room Overview
+
+The “Windows Forensics 1” room introduces the fundamentals of **Windows Registry forensics**.
+
+It focuses on understanding how system data is stored and how it can be analyzed during a forensic investigation.
+
+---
+
+## 2. Learning Objectives
+
+This room aims to:
+
+- Understand the role of the Windows Registry in forensics
+- Learn how to acquire and analyze forensic data
+- Explore registry hives both online and offline
+- Identify system and user-related information
+- Detect traces of execution and device usage
+
+---
+
+## 3. Topics Covered
+
+The room is structured to progressively build forensic knowledge:
+
+- Introduction to Windows forensics concepts
+- Understanding the Windows Registry structure
+- Accessing registry hives from disk images
+- Data acquisition techniques
+- Exploration of system and user artifacts
+- Analysis of file and folder usage
+- Identification of executed programs
+- Investigation of USB and external device activity
+
+---
+
+## 4. Key Concepts Learned
+
+Through these tasks, the room highlights that:
+
+- The Windows Registry is a critical source of forensic evidence
+- User actions leave persistent traces in registry keys
+- Execution history and device connections can be reconstructed
+- Offline analysis is essential in forensic investigations
+- Data acquisition must be performed carefully to preserve integrity
+
+---
+
+## 5. Skills Developed
+
+By completing this room, learners develop:
+
+- Basic Windows forensic analysis skills
+- Ability to navigate and interpret registry data
+- Understanding of user and system artifacts
+- Knowledge of evidence related to execution and external devices
+
+---
+
+## 6. Conclusion
+
+This room provides a foundational understanding of Windows Registry forensics.
+
+It emphasizes the importance of registry analysis in identifying user activity and supporting digital investigations.
+
+---
+
+# → Investigating Windows
+
+## 1. Room Overview
+
+The “Investigating Windows” room is a practical forensic challenge focused on analyzing a compromised Windows Server system.
+
+The objective is to investigate the machine, identify attacker activity, and reconstruct the timeline of the compromise.
+
+---
+
+## 2. Learning Objectives
+
+This room helps to:
+
+- Investigate a compromised Windows system
+- Analyze logs and system artifacts
+- Identify malicious persistence mechanisms
+- Detect attacker techniques and tools
+- Reconstruct an attack timeline
+
+---
+
+## 3. Analysis Performed
+
+The investigation involves examining multiple sources of evidence, including:
+
+- user login activity
+- system and security logs
+- scheduled tasks
+- network connections
+- files and scripts present on the system
+
+These artifacts help identify both legitimate and malicious behavior.
+
+---
+
+## 4. Key Findings
+
+The analysis reveals clear signs of compromise:
+
+- unauthorized or suspicious logins
+- abnormal privilege assignments
+- presence of a malicious scheduled task used for persistence
+- execution of a script designed to maintain access
+- use of credential dumping tools
+- communication with an external command-and-control server
+- evidence of web exploitation and remote access
+- suspicious network activity, including unusual ports and DNS manipulation
+
+→These elements confirm that the system was **actively compromised and controlled by an attacker**.
+
+---
+
+## 5. Key Takeaways
+
+This room demonstrates that:
+
+- attackers often use persistence mechanisms like scheduled tasks
+- logs are essential to reconstruct attack timelines
+- credential dumping is a common post-exploitation technique
+- network indicators (IP, ports, DNS) are critical in investigations
+- multiple artifacts must be correlated to understand the full attack
+
+---
+
+## 6. Conclusion
+
+This room provides a realistic scenario of a Windows system compromise.
+
+It highlights the importance of forensic analysis in identifying attacker behavior, persistence techniques, and the overall impact of an intrusion.
+
+---

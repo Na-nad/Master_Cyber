@@ -1,0 +1,276 @@
+**Courses 1 : The hill /00-Osint : Informations_Gathering fundamentals/01-Passif-recognition/02-Browsing_internet_ressources.md
+Exercices**
+
+1. What is the registrant postal code for facebook.com?
+
+> 94025
+> 
+1. When was the laplateforme.io domain first registered (Format: DD/MM/YYYY)?
+
+> 18/07/2018
+> 
+1. Which city is the registrant based for microsoft.com ?
+
+> Redmond
+> 
+1. What is the name of the golf course that is near the registrant address for microsoft.com?
+
+> 
+> 
+1. What is the registered Tech Email for microsoft.com?
+
+> Tech Email: msnhst@microsoft.com
+> 
+1. Which subdomain of laplateforme.io starts with d and ends with n? if none just say none.
+
+> Selon le DNSDumpster : aucun
+> 
+1. Among the LaPlateforme team, who is a fan of Oscar Wilde ? if none say none
+
+> None (dork with → site:linkedin.com "LaPlateforme" "Oscar Wilde")
+> 
+1. Which of the LaPlateforme partners begins with the letter c and ends with the letter p?
+
+> D’après → site:laplateforme.io partenaires =none
+> 
+> 
+> !Une image contenant texte, capture d’écran, logiciel, Page web Le contenu généré par l’IA peut être incorrect.
+> 
+1. Who are the founders of LaPlateforme ?
+    
+    !Une image contenant texte, capture d’écran, Police, nombre Le contenu généré par l’IA peut être incorrect.
+    
+
+**Courses 1 : The hill /00-Osint : Informations_Gathering fundamentals/01-Passif-recognition/06-Doogle.md
+Exercise 1** Identification of a thematic community
+
+!Une image contenant texte, capture d’écran, Police, logo Le contenu généré par l’IA peut être incorrect.
+
+Je cherche avec : "discord.gg" cybersecurity
+
+Public discord server n°1 :
+
+Analyse du serveur
+
+Il se présente comme un hub dédié au hacking éthique et à la cybersécurité. La présence d’un service de récupération de comptes constitue un aspect potentiellement sensible. Ce type d’activité peut présenter un risque s’il n’est pas strictement encadré.
+
+Avec seulement 14 membres, le niveau d’activité semble limité.
+
+!Une image contenant texte, capture d’écran, Police, logo Le contenu généré par l’IA peut être incorrect.
+
+Public discord server n°2 :
+
+Analyse du serveur
+
+HackinGeeK Community est un serveur francophone dédié à la cybersécurité et à l’ethical hacking. Il propose entraide, CTF et discussions techniques.
+
+Avec 2 158 membres, il semble actif et orienté apprentissage.
+
+Aucun signe d’activité suspecte — communauté plutôt éducative.
+
+!Une image contenant texte, capture d’écran, Police, logo Le contenu généré par l’IA peut être incorrect.
+
+Public discord server n°3 :
+
+Analyse du serveur
+
+CyberV est un serveur de cybersécurité orienté professionnel, proposant entraide et événements techniques.
+
+Avec 2 149 membres, il semble actif et structuré, sans activité suspecte apparente.
+
+**Exercise 2 Threat intelligence search**
+
+Analyse – Serveur 1
+
+Nom du serveur : “Join = hacked” (mentionné dans une vidéo sur un scam Roblox)
+
+Thématique : Serveur utilisé dans une campagne d’arnaque
+
+Type d’activité observée :
+
+> Invitation à rejoindre un serveur Discord
+> 
+> 
+> Bannissement automatique à l’entrée
+> 
+> Envoi d’un message privé par un bot
+> 
+> Message prétendant que le compte a été “hacké”
+> 
+
+Niveau de risque : Élevé
+
+Ce serveur semble être utilisé dans une campagne d’arnaque visant des joueurs Roblox. Il repose sur l’ingénierie sociale pour le vol d’informations.
+
+Conclusion :
+
+L’écosystème observé est lié à des arnaques en ligne. Ces serveurs Discord servent à manipuler les utilisateurs et à simuler un piratage. Ils représentent un risque élevé car ils peuvent conduire à du phishing ou au vol de données.
+
+**Courses 1 : The hill /00-Osint : Informations_Gathering fundamentals/01-Passif-recognition/challenge/21 Codes**
+
+!Une image contenant texte, capture d’écran, Police, nombre Le contenu généré par l’IA peut être incorrect.
+
+**Day 5 Handling HTTP Requests**
+
+Envoyer une requête HTTP vers une API et afficher la réponse
+
+Le script envoie une requête GET à l’API GitHub pour rechercher des utilisateurs liés au mot-clé “javascript”.
+
+La réponse est reçue en format JSON et affichée dans le terminal
+
+!Une image contenant texte, capture d’écran, Police, logiciel Le contenu généré par l’IA peut être incorrect.
+
+!Une image contenant texte, Police, ligne, capture d’écran Le contenu généré par l’IA peut être incorrect.
+
+**Day 6. JSON
+Day 7. CSV**
+
+!Une image contenant texte, capture d’écran, logiciel, Icône d’ordinateur Le contenu généré par l’IA peut être incorrect.
+
+!Une image contenant texte, capture d’écran, nombre, Police Le contenu généré par l’IA peut être incorrect.
+
+**Day 9. Automate the collection of search results**
+
+Automatisation de la collecte de résultats de recherche et exporté les données dans un CSV pour analyse**.**Automatisé une recherche DuckDuckGo→Récupéré les résultats→Exporté en CSV→Ouvert dans Excel
+
+!Une image contenant texte, capture d’écran, Police, nombre Le contenu généré par l’IA peut être incorrect.
+
+**Day 10 .Scraping**
+
+!Une image contenant texte, capture d’écran, nombre, Police Le contenu généré par l’IA peut être incorrect.
+
+![](attachment:f711c345-e1c9-46b7-8496-578f8d757ae1:image14.png)
+
+<h1>duckduckgo-search 8.1.1</h1> titre principal de la page
+
+**Day 11. Regular expressions**
+
+fait mais plus les captures  
+
+Day 12. 
+
+fait mais plus les captures 
+
+**Courses 1 : The hill /00-Osint : Informations_Gathering fundamentals/02-Darkweb Threat hardening**
+
+**Investigation 1 LinkedIn Breach**
+
+Report
+
+- **search queries used**
+`LinkedIn breach 2018
+LinkedIn data leak users
+LinkedIn breach what data was exposed`
+- **key findings**
+Exposition de 164 millions d’adresses e-mail et de mots de passe 
+initialement piratés en 20212
+proposés à la vente sur un site du dark web en 2016
+- **type of exposed data**
+Hashage de ****mots de passe SHA1 et adresses e-mail
+- **credibility of sources**
+    
+    Confirmé par LinkedIn
+    
+- **defensive value**
+    
+    Réutilisation de mot de passe = risque 
+    Le danger d’anciennes fuites encore exploités 
+    
+- **acquisition of the data**
+    
+    Piratés en 2012 puis proposés à la vente en 2016
+    
+- **defensif response**
+    
+    Suppression des mots de passe et adresses mail 
+    Forcer MFA
+    
+
+**Investigation 2 Adobe breach** 
+
+Report
+
+- **search queries used**
+    
+    `Adobe breach 2013 data leak 
+    Adobe leaked credentials analysis
+    Adobe breach passwords`
+    
+- **key findings**
+    
+    Données volées publiées en ligne et intégrées dans des breach collections
+    Breach en 2013
+    Impacte sur 150 millions de compte utilisateur
+    
+- **type of exposed data**
+    
+    Noms d’utilisateurs, adresses e-mail et mots de passe cryptés, adresses, numéros de téléphone 
+    
+- **credibility of sources**
+    
+    Confirmé officiellement par Adobe 
+    
+- **defensive value**
+    
+     
+    
+- **acquisition of the data**
+    
+    La violation provenait d’une vulnérabilité non corrigée dans le serveur public d’Adobe 
+    
+- **defensif response**
+    
+    Avec Robin :
+    
+    !image.png
+    
+
+Rapport : 
+
+Search Queries used :
+LinkedIn breach 2018
+Key Findings : 
+Les résultats retournés ne montrent pas directement une annonce claire du dump LinkedIn 2018.
+
+- Aucun dump LinkedIn 2018 clairement identifié dans les résultats.
+- Présence importante de marketplaces, forums et services “hackers for hire”.
+- Écosystème actif de vente de credentials et bases de données compromises.
+
+type of exposed data
+
+Observé dans les marketplaces :
+
+- Emails
+- Fullz / SSN
+- Bank logs
+- Comptes premium compromis
+- Bases de données
+
+credibility of sources
+
+- Liens .onion cohérents avec infrastructure dark web.
+- Présence de marketplaces structurés et services escrow.
+- Environnement cybercriminel crédible mais sans preuve directe liée à LinkedIn.
+
+defensive value
+
+- Confirme que les credentials volés circulent activement.
+- Montre le risque de credential stuffing.
+- Justifie la surveillance des emails corporate dans les breach collections.
+
+acquisition of the data
+
+Probablement obtenues via :
+
+- Phishing
+- Malware stealer
+- Breaches de bases de données
+- Credential harvesting
+
+defensif response
+
+- MFA obligatoire
+- Monitoring credential stuffing
+- Surveillance dark web
+- Reset mots de passe exposés
+- Détection login anormaux

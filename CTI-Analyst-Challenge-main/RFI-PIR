@@ -1,0 +1,337 @@
+## Partie RFI :
+
+**Incident 2 :**
+
+Titre : **Password Spraying leads to Account Takeovers**
+
+1 -Executive Summary:
+Il s’agit d’une attaque de type Password Spraying ciblant des comptes Service Desk inactifs, l’incident a commencé par plusieurs tentatives de connexions qui ont fini par aboutir, permettant à l’attaquant d’avoir un enregistrement MFA ainsi qu’un accès à l’environnement SharePoint, ce qui représente un risuqe pour les données. Cette attaque semble simple et correspond à un cybercriminel opportuniste avec un niveau assez faible, utilisant des techniques simples mais efficaces.
+
+2 -Incident details :
+
+L’attaque a probablement commencé par une phase d’énumération, permettant à l’attaquant d’identifier des comptes inactifs.
+
+Ensuite, il a utilisé une technique de password spraying, qui consiste à tester quelques mots de passe sur plusieurs comptes pour éviter le blocage.
+
+Après plusieurs tentatives échouées, une connexion a finalement réussi.
+
+L’attaquant a alors ajouté un MFA sur le compte pour maintenir son accès.
+
+Avec cet accès, il a pu se connecter à SharePoint.
+
+3 -Cyber Kill Chain Mapping
+
+| Kill Chain Stage | Observable(s) | ATT&CK TTP(s) |
+| --- | --- | --- |
+| Reconnaissance | Identification de comptes inactifs | T1589 |
+| Delivery | Tentatives de connexion multiples | T1110.003 |
+| Exploitation | Connexion réussie | T1078 |
+| Persistence | Ajout d’un MFA | T1098 |
+| Actions on Objectives | Accès à SharePoint | T1087 |
+
+4 - IOC
+
+| **Host-based IOCs**  | **Network-based IOCs**  |
+| --- | --- |
+| Dix tentatives de connexions échouée, suivi par une réussie  | IPs: Proxy Résidentiel -Multiples tentatives sur différents comptes |
+
+5 -Attribution
+
+L’attaque correspond à un comportement classique de password spraying, souvent utilisé par des cybercriminels pour obtenir un accès initial.
+
+Le niveau de l’attaquant peut être considéré comme faible, car il utilise des techniques simples sans exploitation avancée.
+
+6 -Alternative Attribution
+
+Il est possible que cet accès soit une première étape avant une attaque plus importante, comme un mouvement latéral ou un déploiement de ransomware.
+
+7 -Diamond Model
+
+| Element | Description |
+| --- | --- |
+| Adversary | Cybercriminel opportuniste |
+| Capability | Password spraying, MFA abuse |
+| Infrastructure | Proxy résidentiel |
+| Victim | Comptes Service Desk |
+
+ 8 -Courses of Action (CoAs)
+
+- Réinitialiser les mots de passe des comptes concernés
+- Supprimer ou désactiver les comptes inactifs
+- Révoquer les accès MFA suspects
+- Vérifier les accès à SharePoint
+
+9 -Recommendations
+
+- Mettre en place une meilleure gestion des comptes inactifs
+- Renforcer les politiques de mots de passe
+- Surveiller les tentatives de connexion suspectes
+- Améliorer la détection des attaques de type password spraying
+
+Conclusion : 
+Nous constatons au travers de cet incident l’importance de la mise en place d’une politique de mot de passe conforme aux recommandations. L’attaquant a prit appui sur la faiblesse des mots de passe pour parvenir à ses fins, d’où l’importance d’accorder à la gestion des contrôle d’accès la plus haute importance 
+ 
+
+**Incident 3 :**
+
+ Title
+
+**VPN Compromise Leading to Active Directory Access and Credential Abuse**
+
+ 1 -Executive Summary
+
+Une activité suspecte a été détectée dans l’Active Directory, liée à un possible compromis d’un équipement VPN **Fortinet FortiGate** exposé sur Internet.
+
+Un attaquant a utilisé des identifiants valides pour tenter de s’authentifier sur d’autres systèmes du réseau. Des actions indiquant une tentative d’accès à des données sensibles, notamment Active Directory, ont été observées.
+
+Cet incident présente un risque élevé car il peut mener à une compromission complète du domaine. L’attaque semble correspondre à un acteur opportuniste cherchant un accès initial via un équipement exposé.
+
+2 -Incident Details
+
+L’incident débute par une activité anormale détectée dans Active Directory. L’analyse suggère que le dispositif VPN Fortinet a été compromis, probablement via une vulnérabilité ou un accès non autorisé.
+
+Une fois l’accès obtenu, l’attaquant a utilisé les identifiants présents sur l’équipement pour tenter de se connecter à d’autres machines du réseau.
+
+Des processus suspects ont été observés, ainsi que l’accès à des fichiers sensibles comme NTDS.dit, ce qui indique une tentative de récupération des identifiants Active Directory.
+
+3 -Cyber Kill Chain Mapping
+
+| Kill Chain Stage | Observable(s) | ATT&CK TTP(s) |
+| --- | --- | --- |
+| Reconnaissance | Ciblage d’un équipement VPN exposé | T1595 |
+| Initial Access | Compromission du VPN | T1133 External Remote Services |
+| Exploitation | Utilisation d’identifiants valides | T1078 |
+| Persistence | Accès maintenu via comptes compromis | T1098 |
+| Actions on Objectives | Tentative d’accès à NTDS.dit | T1003 Credential Dumping |
+
+4 -Observed Indicators
+
+Host-based indicators
+
+- Processus : cmd.exe, rundll32.exe, comsvcs.exe, ntdsutil
+- Fichiers : NTDS.dit, update.bat
+
+Network-based indicators
+
+- Connexions provenant de réseaux SOHO
+- Activité suspecte depuis des équipements en périphérie réseau
+
+5 -Attribution
+
+L’attaque est cohérente avec des compromissions d’équipements d’accès distant (VPN / Citrix), souvent exploitées par des cybercriminels pour obtenir un accès initial.
+
+Ce type d’accès est fréquemment utilisé avant des attaques plus avancées, notamment du ransomware.
+
+Le niveau de l’attaquant est considéré comme **intermédiaire**, avec une bonne connaissance des environnements Active Directory.
+
+6 -Confidence Level
+
+Medium confidence
+
+7 -Alternative Attribution
+
+Il est possible que cet accès soit lié à un acteur plus avancé ou qu’il s’agisse d’une étape initiale avant une attaque ciblée plus complexe.
+
+8 -Diamond Model
+
+| Element | Description |  |
+| --- | --- | --- |
+| Adversary | Cybercriminel |  |
+| Capability | Exploitation VPN, credential dumping |  |
+| Infrastructure | Réseaux SOHO |  |
+| Victim | Infrastructure Active Directory |  |
+
+9 -Courses of Action (CoAs)
+
+- Isoler immédiatement l’équipement VPN compromis
+- Réinitialiser tous les identifiants potentiellement exposés
+- Bloquer les connexions suspectes
+- Vérifier l’intégrité de l’Active Directory
+
+10 -Recommendations
+
+- Mettre à jour les équipements VPN (patch management)
+- Restreindre l’accès aux services exposés
+- Renforcer la surveillance des connexions VPN
+- Détecter les accès anormaux à Active Directory
+
+Conclusion
+
+Cet incident montre l’importance de sécuriser les équipements exposés sur Internet, notamment les VPN. Une fois compromis, ils peuvent permettre un accès direct au réseau interne et faciliter des attaques plus critiques comme le vol d’identifiants Active Directory.
+
+**Incident 4 :** 
+
+Titre : **JavaScript Malware Detected**
+
+1 -Executive Summary
+
+Un utilisateur a visité un site WordPress compromis et téléchargé un fichier ZIP contenant un script JavaScript malveillant.
+
+Après exécution du fichier, des commandes suspectes ont été détectées par l’EDR, ce qui a entraîné la mise en quarantaine automatique du système.
+
+L’incident montre un cas classique d’infection via téléchargement depuis un site compromis. L’attaque semble opportuniste et vise à exécuter du code malveillant sur la machine de la victime.
+
+2 -Incident Details
+
+L’utilisateur a accédé à un site WordPress compromis et a téléchargé une archive ZIP.
+
+Cette archive contenait un fichier JavaScript malveillant (**.js**) que l’utilisateur a exécuté via wscript.exe.
+
+Une fois exécuté, le script a lancé des commandes suspectes sur le système. L’EDR a détecté ce comportement et a automatiquement isolé la machine pour éviter une propagation ou des actions supplémentaires.
+
+3 -Cyber Kill Chain Mapping
+
+| Kill Chain Stage | Observable(s) | ATT&CK TTP(s) |
+| --- | --- | --- |
+| Reconnaissance | Compromission d’un site WordPress | T1595 |
+| Delivery | Téléchargement d’un fichier ZIP | T1566 |
+| Exploitation | Exécution du fichier JavaScript | T1204 |
+| Execution | Lancement via wscript.exe | T1059 |
+| Actions on Objectives | Commandes malveillantes détectées | T1059 |
+
+4 -Observed Indicators
+
+Host-based indicators
+
+- Processus : explorer.exe, wscript.exe
+- Fichiers : agreement.zip, agreement.js
+
+Network-based indicators
+
+- Connexion à un site WordPress compromis
+- Domaine suspect (site détourné)
+
+5 -Attribution
+
+L’attaque correspond à un schéma classique de distribution de malware via des sites compromis, souvent utilisé dans des campagnes opportunistes.
+
+Ce type d’infection repose sur l’interaction utilisateur (téléchargement et exécution), ce qui indique un niveau d’attaque relativement simple.
+
+6 -Confidence Level
+
+Medium confidence
+
+7 -Evidence Supporting Attribution
+
+- Téléchargement depuis un site compromis
+- Exécution d’un fichier JavaScript malveillant
+- Utilisation de wscript.exe (technique courante)
+- Détection rapide par EDR
+
+8 -Alternative Attribution
+
+Il est possible que ce script soit une première étape d’infection visant à télécharger un malware plus avancé par la suite.
+
+9 -Diamond Model
+
+| Element | Description |
+| --- | --- |
+| Adversary | Cybercriminel opportuniste |
+| Capability | Malware JavaScript |
+| Infrastructure | Site WordPress compromis |
+| Victim | Poste utilisateur |
+
+10 -Courses of Action (CoAs)
+
+- Maintenir l’isolement de la machine
+- Analyser le système pour détecter toute persistance
+- Supprimer les fichiers malveillants
+- Vérifier les autres postes pour une éventuelle infection
+
+11 -Recommendations
+
+- Sensibiliser les utilisateurs aux téléchargements suspects
+- Bloquer les scripts JavaScript non fiables
+- Renforcer la détection EDR
+- Filtrer l’accès aux sites compromis
+
+12 -Conclusion
+
+Cet incident montre les risques liés aux téléchargements depuis des sites compromis. L’utilisateur a exécuté un fichier malveillant, ce qui a permis le lancement de commandes suspectes. Cela souligne l’importance de la sensibilisation des utilisateurs et de la surveillance des comportements anormaux.
+
+## Partie PIR 
+
+– RedHomeBank Inc.
+
+1 -Executive Summary
+
+Au cours des derniers mois, plusieurs attaques ont ciblé des organisations du secteur financier, notamment via des compromissions d’identités, des attaques sur le cloud et des chaînes d’approvisionnement logicielles.
+
+Au vu de la stack de RedHomeBank, plusieurs points d’entrée apparaissent comme particulièrement exposés, notamment Okta (SSO), AWS, ainsi que les outils de développement comme GitHub et CircleCI.
+
+Ces technologies sont souvent ciblées par des attaquants pour obtenir un accès initial ou injecter du code malveillant. L’objectif peut être le vol de données, l’accès aux systèmes internes ou le déploiement de ransomware.
+
+2 -Key Findings
+
+a. Identity Provider – Okta (SSO)
+
+Lien avec l’organisation : utilisé comme point d’accès central à plusieurs services (AWS, GitHub, ServiceNow)
+
+Les attaques ciblant les systèmes d’authentification comme Okta sont de plus en plus fréquentes. Des techniques comme le password spraying, le MFA fatigue ou encore le session hijacking permettent aux attaquants d’accéder à des comptes sans avoir besoin de mot de passe valide.
+
+Dans des incidents récents (ex : compromission liée à Okta), des attaquants ont pu accéder à des environnements internes en volant des sessions actives.
+
+| MITRE ATT&CK Tactic | Technique |
+| --- | --- |
+| Initial Access | T1078 Valid Accounts |
+| Credential Access | T1110.003 Password Spraying |
+| Credential Access | T1621 MFA Fatigue |
+| Defense Evasion | T1550 Use of Session Tokens |
+
+b. Cloud Infrastructure – AWS
+
+Lien avec l’organisation : hébergement principal des ressources
+
+Les environnements cloud sont une cible fréquente, notamment via le vol de credentials ou des erreurs de configuration.
+
+Un attaquant ayant accès à AWS peut accéder à des données sensibles, modifier des ressources ou créer de nouveaux accès persistants.
+
+| MITRE ATT&CK Tactic | Technique |
+| --- | --- |
+| Initial Access | T1078 Valid Accounts |
+| Persistence | T1098 Account Manipulation |
+| Discovery | T1087 Account Discovery |
+| Collection | T1530 Data from Cloud Storage |
+
+c. CI/CD Pipeline – GitHub & CircleCI
+
+Lien avec l’organisation : gestion du code et des déploiements
+
+Les pipelines CI/CD représentent une cible critique car ils permettent de déployer automatiquement du code.
+
+Une compromission de ces outils peut permettre à un attaquant d’injecter du code malveillant dans des applications ou des mises à jour, ce qui correspond à des attaques de type supply chain.
+
+Des attaques récentes (ex : 3CX) ont montré que ce type de compromission peut impacter un grand nombre d’utilisateurs.
+
+| MITRE ATT&CK Tactic | Technique |
+| --- | --- |
+| Initial Access | T1195 Supply Chain Compromise |
+| Persistence | T1505 Server Software Component |
+| Execution | T1059 Command Execution |
+
+d. Third-Party Vendors (Supply Chain)
+
+Lien avec l’organisation : partenaires externes avec accès potentiel
+
+Les fournisseurs et partenaires représentent un risque indirect. Une compromission chez un fournisseur peut permettre à un attaquant d’accéder à l’environnement de l’entreprise.
+
+Ce type d’attaque est de plus en plus courant, notamment dans les campagnes de ransomware.
+
+| MITRE ATT&CK Tactic | Technique |
+| --- | --- |
+| Initial Access | T1195 Supply Chain Compromise |
+| Credential Access | T1552 Unsecured Credentials |
+| Lateral Movement | T1021 Remote Services |
+
+Recommendations
+
+1. Renforcer la sécurité des identités (Okta), notamment en surveillant les connexions anormales et les comportements suspects
+2. Mettre en place une surveillance des accès AWS et des configurations cloud
+3. Sécuriser les pipelines CI/CD (contrôle des accès, audit des modifications)
+4. Évaluer les risques liés aux fournisseurs et limiter les accès externes
+
+ Conclusion
+
+Ce PIR met en évidence plusieurs points critiques dans l’infrastructure de RedHomeBank, en particulier autour de l’identité, du cloud et de la chaîne de développement.
+
+Les attaques récentes montrent que ces vecteurs sont régulièrement exploités par des cybercriminels. En renforçant la surveillance et les contrôles sur ces éléments, l’entreprise pourra réduire significativement sa surface d’attaque et mieux anticiper les menaces futures.

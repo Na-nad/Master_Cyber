@@ -1,0 +1,18 @@
+1. In Suricata, what is the difference between:
+    - `alert`  lors de la détection d’un comportement inhabituel, pas d’incidence sur le trafic (sans le bloquer)
+    - `drop`  le drop c’est silencieux, bloquer une ip suspecte ou malveillante sans que l’attaquant en soit informé
+    - `reject`  en cas de port fermé une demande de connexion peut être rejetée ou bien un firewall avec certains filtres peut rejeter des connexions (trafic bloqué avec envoi de réponse RST)
+    - `pass` situation où tout semble légitime 
+    In which situations would you use each of them in a real network?
+2. Explain how Suricata detects malicious traffic and what are the limitations using:
+    - signature-based detection → compare le trafic avec des signature connues. limite : ne détecte pas les nouvelles attaques
+    - protocol analysis → analyse si le protocole est utilisé correctement → difficile avec trafic chiffré (HTTPS)
+    - anomaly detection → détecter ce qui sort du comportement normal → beaucoup de faux positifs, nécessite un baseline (normal)
+3. You observe repeated DNS queries to random-looking domains (e.g. `asdkfjh123.xyz`).
+    - What type of behavior could this indicate? DGA → une machine infectée cherche son serveur C2 via des DNS bizarres ou bien c’est une communication codée discrète utilisant du DNS tunneling
+    - Would this be better handled by IDS or IPS? les deux, en premier IDS, analyse et alerte et ips va bloquer les domaines malveillants et couper la communication C2
+4. Compare detection vs analysis approaches in network monitoring: Signature-based engines (like Suricata / Snort) VS Behavior analysis tools (like Zeek)
+    - Which one is more detection-oriented? Suricate/snort
+    - Which one is more analysis-oriented? Zeek
+    - Shoud a SOC use both together and why ? oui Suricata détecte rapidement et Zeek analyse en profondeur ils sont complémentaire
+5. In a high-traffic environment (10Gbps+), what are the main challenges when deploying an IPS inline? la performance, la gestion du haut débit, le risque que si l’IPS tombe en panne tout le réseau est impacté
